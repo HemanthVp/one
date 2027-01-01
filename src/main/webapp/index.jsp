@@ -98,6 +98,26 @@ html[data-theme="dark"]{--brand:#f0785f;--brand2:#dc6049}
 .product .name{font-size:12px}
 .benefit strong,.benefit small{font-size:10px}
 }
+
+/* Dark storefront palette: default theme, with light mode still available. */
+html[data-theme="dark"]{
+  --ink:#edf2f7;--muted:#aab6c5;--paper:#0d131d;--line:#303c4c;
+  --brand:#ff957d;--brand2:#ffad99;--shadow:0 16px 40px #0006;
+}
+html[data-theme="dark"] header{background:#101823f2}
+html[data-theme="dark"] .announcement,html[data-theme="dark"] .newsletter{background:#192536;color:#f1f5f9}
+html[data-theme="dark"] .category,html[data-theme="dark"] .product,html[data-theme="dark"] .review,html[data-theme="dark"] .search,html[data-theme="dark"] .icon-btn,html[data-theme="dark"] .sort,html[data-theme="dark"] .filter{background:#192331;color:#edf2f7;border-color:var(--line)}
+html[data-theme="dark"] .primary,html[data-theme="dark"] .count,html[data-theme="dark"] .brand i,html[data-theme="dark"] .tag.sale{background:var(--brand);color:#171a20}
+html[data-theme="dark"] .primary:hover{background:var(--brand2)}
+html[data-theme="dark"] .review blockquote,html[data-theme="dark"] nav,html[data-theme="dark"] .rating span,html[data-theme="dark"] .old{color:#b5c0ce}
+html[data-theme="dark"] .deal{background:#192b30}
+html[data-theme="dark"] .deal-copy p{color:#c4d2d8}
+html[data-theme="dark"] .time{background:#263b42;color:#f1f5f9}
+html[data-theme="dark"] .hero-panel:before{filter:brightness(.85)}
+html[data-theme="dark"] .filter.active{background:var(--brand);color:#171a20}
+html[data-theme="dark"] .tag:not(.sale){background:#263343;color:#f1f5f9}
+html[data-theme="dark"] .benefit i,html[data-theme="dark"] .category i{background:#2d2830;color:var(--brand)}
+html[data-theme="dark"] .mobile-nav a{color:#edf2f7}
 </style>
 </head>
 <body>
@@ -152,11 +172,11 @@ let seconds=24*60*60;function tick(){document.getElementById("hours").textConten
 
 // Theme switcher: remember the visitor's choice and fall back to system preference.
 const themeToggle=document.getElementById("themeToggle");
-const savedTheme=localStorage.getItem("nexusshop-theme");
-const initialTheme=savedTheme||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+let savedTheme; try { savedTheme=localStorage.getItem("nexusshop-theme"); } catch(e) {}
+const initialTheme=(savedTheme==="light"||savedTheme==="dark")?savedTheme:"dark";
 function applyTheme(theme){document.documentElement.dataset.theme=theme;const dark=theme==="dark";themeToggle.innerHTML='<i class="fa-solid '+(dark?"fa-sun":"fa-moon")+'"></i>';themeToggle.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");themeToggle.title=dark?"Switch to light theme":"Switch to dark theme";document.querySelector('meta[name="theme-color"]').content=dark?"#11151b":"#f7f6f2";}
 applyTheme(initialTheme);
-themeToggle.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(next);localStorage.setItem("nexusshop-theme",next);});
+themeToggle.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(next);try { localStorage.setItem("nexusshop-theme",next); } catch(e) {}});
 document.getElementById("year").textContent=new Date().getFullYear();renderCategories();renderProducts();
 </script>
 </body></html>
