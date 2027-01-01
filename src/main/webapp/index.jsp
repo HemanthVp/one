@@ -60,6 +60,44 @@ html[data-theme="dark"] .icon-btn:hover{background:var(--brand);color:#171a20}
 html[data-theme="dark"] .toast{background:#f0f2f4;color:#171a20}
 @media(prefers-reduced-motion:reduce){html[data-theme="dark"] *{transition:none!important}}
 
+
+/* Storefront UI refresh */
+:root{--brand:#b74632;--brand2:#913421;--shadow:0 18px 45px #17243b18}
+html[data-theme="dark"]{--brand:#f0785f;--brand2:#dc6049}
+.announcement{letter-spacing:.09em}
+.header{height:80px}
+.brand{letter-spacing:-1.3px}
+.hero-panel{border-radius:32px;min-height:520px;box-shadow:var(--shadow)}
+.hero-copy{max-width:720px}
+.hero h1{font-size:clamp(46px,7vw,86px)}
+.hero p{font-size:16px;max-width:460px}
+.btn{font-size:13px;padding:14px 24px}
+.section{padding:52px 0}
+.section h2{font-size:clamp(30px,4vw,42px)}
+.sub,.benefit small{font-size:12px}
+.category{border-radius:20px;padding:23px 10px}
+.category strong,.benefit strong{font-size:13px}
+.product,.review{border-radius:22px}
+.product .info{padding:17px}
+.product .name{font-size:15px}
+.product .cat,.product .rating,.product .tag{font-size:10px}
+.product .price{font-size:19px}
+.product .add{font-size:12px;padding:12px}
+.product .photo{height:260px}
+.filter,.sort,.link{font-size:12px}
+.review blockquote{font-size:14px}
+:focus-visible{outline:3px solid #e59a4a;outline-offset:3px}
+@media(max-width:720px){
+.header{height:65px}
+.hero-panel{min-height:440px;border-radius:21px}
+.hero h1{font-size:clamp(40px,9vw,58px)}
+.hero p{font-size:14px}
+.section{padding:34px 0}
+.product .photo{height:clamp(145px,42vw,215px)}
+.product .info{padding:10px}
+.product .name{font-size:12px}
+.benefit strong,.benefit small{font-size:10px}
+}
 </style>
 </head>
 <body>
